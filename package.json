@@ -15,9 +15,8 @@
     "build:tauri:mac": "npm run build && npm run build:server:mac && npx tauri build --target x86_64-apple-darwin",
     "build:tauri:mac-arm64": "npm run build && npm run build:server:mac-arm64 && npx tauri build --target aarch64-apple-darwin",
     "start": "node dist/server.cjs",
-    "clean": "if exist dist rmdir /s /q dist & if exist server.js del server.js & if exist node_modules rmdir /s /q node_modules & if exist package-lock.json del package-lock.json",
-    "clean:all": "npm run clean & if exist node_modules rmdir /s /q node_modules & if exist package-lock.json del package-lock.json",
-    "install:clean": "npm run clean:all && npm install --legacy-peer-deps",
+    "clean": "cmd /c \"if exist dist rmdir /s /q dist && if exist server.js del server.js && if exist node_modules rmdir /s /q node_modules && if exist package-lock.json del package-lock.json\"",
+    "install:clean": "npm run clean && npm install --legacy-peer-deps",
     "lint": "tsc --noEmit",
     "tauri:dev": "npx tauri dev",
     "tauri:build": "npm run build:tauri"
