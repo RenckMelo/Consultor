@@ -44,14 +44,16 @@ jobs:
             src-tauri/target
           key: ${{ runner.os }}-tauri-${{ hashFiles('**/Cargo.lock') }}
 
-      - name: Install frontend dependencies
-        run: npm ci
+      - name: Install frontend dependencies (clean)
+        run: |
+          rm -rf node_modules package-lock.json
+          npm install
 
       - name: Build frontend + server
         run: npm run build
 
-      - name: Build server executable (pkg)
-        run: npm run build:server
+      - name: Build server executable (pkg) for Windows
+        run: npm run build:server:win
 
       - name: Build Tauri App (Windows)
         uses: tauri-apps/tauri-action@v0
@@ -94,8 +96,10 @@ jobs:
             src-tauri/target
           key: ${{ runner.os }}-tauri-${{ hashFiles('**/Cargo.lock') }}
 
-      - name: Install frontend dependencies
-        run: npm ci
+      - name: Install frontend dependencies (clean - fixes tailwindcss oxide binding)
+        run: |
+          rm -rf node_modules package-lock.json
+          npm install
 
       - name: Build frontend + server
         run: npm run build
@@ -147,8 +151,10 @@ jobs:
             src-tauri/target
           key: ${{ runner.os }}-tauri-arm64-${{ hashFiles('**/Cargo.lock') }}
 
-      - name: Install frontend dependencies
-        run: npm ci
+      - name: Install frontend dependencies (clean - fixes tailwindcss oxide binding)
+        run: |
+          rm -rf node_modules package-lock.json
+          npm install
 
       - name: Build frontend + server
         run: npm run build
