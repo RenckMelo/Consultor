@@ -45,9 +45,7 @@ jobs:
           key: ${{ runner.os }}-tauri-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Install frontend dependencies (clean)
-        run: |
-          rm -rf node_modules package-lock.json
-          npm install
+        run: npm run clean && npm install
 
       - name: Build frontend + server
         run: npm run build
@@ -97,9 +95,7 @@ jobs:
           key: ${{ runner.os }}-tauri-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Install frontend dependencies (clean - fixes tailwindcss oxide binding)
-        run: |
-          rm -rf node_modules package-lock.json
-          npm install
+        run: npm run clean && npm install
 
       - name: Build frontend + server
         run: npm run build
@@ -152,9 +148,7 @@ jobs:
           key: ${{ runner.os }}-tauri-arm64-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Install frontend dependencies (clean - fixes tailwindcss oxide binding)
-        run: |
-          rm -rf node_modules package-lock.json
-          npm install
+        run: npm run clean && npm install
 
       - name: Build frontend + server
         run: npm run build
