@@ -1,0 +1,6 @@
+{
+  "name": "Premix Agro CRM & Advisor",
+  "description": "Dashboard de cadastro de clientes, acompanhamento de status de vendas e um fluxograma interativo para indicação precisa de produtos de nutrição animal da marca PREMIX.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

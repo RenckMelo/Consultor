@@ -1,0 +1,69 @@
+{
+  "name": "premix-agro-crm-advisor",
+  "private": true,
+  "version": "2.5.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build:server:win": "pkg dist/server.cjs --targets node20-win-x64 --output dist/server.exe",
+    "build:server:mac": "pkg dist/server.cjs --targets node20-macos-x64 --output dist/server-macos",
+    "build:server:mac-arm64": "pkg dist/server.cjs --targets node20-macos-arm64 --output dist/server-macos-arm64",
+    "build:server:all": "npm run build:server:win && npm run build:server:mac && npm run build:server:mac-arm64",
+    "build:tauri": "npm run build && npm run build:server:all && npx tauri build",
+    "build:tauri:win": "npm run build && npm run build:server:win && npx tauri build --target x86_64-pc-windows-msvc",
+    "build:tauri:mac": "npm run build && npm run build:server:mac && npx tauri build --target x86_64-apple-darwin",
+    "build:tauri:mac-arm64": "npm run build && npm run build:server:mac-arm64 && npx tauri build --target aarch64-apple-darwin",
+    "start": "node dist/server.cjs",
+    "clean": "if exist dist rmdir /s /q dist & if exist server.js del server.js",
+    "lint": "tsc --noEmit",
+    "tauri:dev": "npx tauri dev",
+    "tauri:build": "npm run build:tauri"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@vitejs/plugin-react": "^5.0.4",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "firebase": "^12.15.0",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "openai": "^4.85.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^6.2.3"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/cli": "^2.13.0",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "pkg": "^5.8.1",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  },
+  "pkg": {
+    "assets": [
+      "dist/**/*",
+      "node_modules/firebase/**/*",
+      "node_modules/express/**/*",
+      "node_modules/openai/**/*",
+      "node_modules/dotenv/**/*",
+      "src/premixProducts.ts",
+      "src/types.ts",
+      "firebase-applet-config.json",
+      ".env"
+    ],
+    "targets": [
+      "node20-win-x64",
+      "node20-macos-x64",
+      "node20-macos-arm64"
+    ],
+    "outputPath": "dist",
+    "scripts": "dist/server.cjs"
+  }
+}

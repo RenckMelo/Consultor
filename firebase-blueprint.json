@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and credentials stored inside Firestore.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the user."
+        },
+        "role": {
+          "type": "string",
+          "description": "Professional role or cargo of the representative."
+        },
+        "email": {
+          "type": "string",
+          "description": "Virtual or real email address."
+        },
+        "username": {
+          "type": "string",
+          "description": "The unique username of the account."
+        },
+        "password": {
+          "type": "string",
+          "description": "The access password."
+        }
+      },
+      "required": ["name", "role", "email", "username", "password"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Livestock client or farm producer details.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique client document identifier."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the farm producer or ranch."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Ativo", "Negociação", "Lead", "Frio", "Perdido"],
+          "description": "Relationship status."
+        },
+        "latestMessages": {
+          "type": "string",
+          "description": "Logs of the last WhatsApp messages or contact notes."
+        },
+        "positioning": {
+          "type": "string",
+          "description": "Information about farm structure, pastures, herd, or region."
+        },
+        "lastPurchaseDate": {
+          "type": "string",
+          "description": "Date of the last nutrition purchase."
+        },
+        "lastPurchaseProducts": {
+          "type": "string",
+          "description": "List of the products bought last."
+        },
+        "representative": {
+          "type": "string",
+          "description": "Field consultant assigned to this producer."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Registration date."
+        }
+      },
+      "required": ["id", "name", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{username}": {
+      "schema": "User",
+      "description": "Private credential records of the consultants."
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "The general register of cattle ranch clients."
+    }
+  }
+}
