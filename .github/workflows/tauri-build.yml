@@ -75,7 +75,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '18'
           cache: 'npm'
 
       - name: Install Rust
@@ -100,10 +100,10 @@ jobs:
       - name: Build frontend + server
         run: npm run build
 
-      - name: Build server executable (pkg) for macOS
+      - name: Build server executable (pkg) for macOS x64
         run: |
-          # pkg doesn't cross-compile well, build native on macOS
-          npx pkg dist/server.cjs --targets node20-macos-x64 --output dist/server-macos
+          # pkg works better with node18 on macOS
+          npx pkg dist/server.cjs --targets node18-macos-x64 --output dist/server-macos
 
       - name: Build Tauri App (macOS)
         uses: tauri-apps/tauri-action@v0
@@ -128,7 +128,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '18'
           cache: 'npm'
 
       - name: Install Rust
@@ -155,7 +155,8 @@ jobs:
 
       - name: Build server executable for ARM64
         run: |
-          npx pkg dist/server.cjs --targets node20-macos-arm64 --output dist/server-macos-arm64
+          # pkg works better with node18 on macOS ARM64
+          npx pkg dist/server.cjs --targets node18-macos-arm64 --output dist/server-macos-arm64
 
       - name: Build Tauri App (macOS ARM64)
         uses: tauri-apps/tauri-action@v0

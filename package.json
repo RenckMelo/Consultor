@@ -7,8 +7,8 @@
     "dev": "tsx server.ts",
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "build:server:win": "pkg dist/server.cjs --targets node20-win-x64 --output dist/server.exe",
-    "build:server:mac": "pkg dist/server.cjs --targets node20-macos-x64 --output dist/server-macos",
-    "build:server:mac-arm64": "pkg dist/server.cjs --targets node20-macos-arm64 --output dist/server-macos-arm64",
+    "build:server:mac": "pkg dist/server.cjs --targets node18-macos-x64 --output dist/server-macos",
+    "build:server:mac-arm64": "pkg dist/server.cjs --targets node18-macos-arm64 --output dist/server-macos-arm64",
     "build:server:all": "npm run build:server:win && npm run build:server:mac && npm run build:server:mac-arm64",
     "build:tauri": "npm run build && npm run build:server:all && npx tauri build",
     "build:tauri:win": "npm run build && npm run build:server:win && npx tauri build --target x86_64-pc-windows-msvc",
@@ -60,8 +60,8 @@
     ],
     "targets": [
       "node20-win-x64",
-      "node20-macos-x64",
-      "node20-macos-arm64"
+      "node18-macos-x64",
+      "node18-macos-arm64"
     ],
     "outputPath": "dist",
     "scripts": "dist/server.cjs"
